@@ -1,0 +1,81 @@
+# Audio Style Transfer Configuration
+# Multimodal Generative-AI Models for Audio
+# ADASP/Audio Research Group, Télécom Paris
+
+model:
+  name: style_transfer
+  sample_rate: 22050
+  
+  # Spectrogram settings
+  n_fft: 2048
+  hop_length: 512
+  n_mels: 128
+  
+  # Architecture
+  style_dim: 256
+  content_dim: 512
+  num_style_layers: 3
+  
+  # Style encoder
+  style_encoder:
+    hidden_dims: [64, 128, 256]
+    
+  # Content encoder
+  content_encoder:
+    hidden_dim: 256
+    
+  # Style injector
+  style_injector:
+    num_layers: 4
+    
+  # Discriminator
+  discriminator:
+    enabled: true
+    hidden_dims: [64, 128, 256]
+
+training:
+  batch_size: 8
+  epochs: 200
+  learning_rate: 2.0e-4
+  discriminator_lr: 1.0e-4
+  weight_decay: 0.01
+  
+  # Loss weights
+  loss_weights:
+    reconstruction: 1.0
+    style: 10.0
+    content: 1.0
+    adversarial: 0.1
+  
+  # GAN training
+  d_steps_per_g: 1
+  
+  # Gradient penalty
+  gradient_penalty: 10.0
+  
+  # Checkpointing
+  save_every: 10
+
+data:
+  train_dir: ./data/style_transfer/train
+  val_dir: ./data/style_transfer/val
+  
+  # Paired data
+  paired: false
+  
+  # Augmentation
+  random_crop: true
+  segment_length: 65536  # samples
+
+logging:
+  log_dir: ./logs/style_transfer
+  log_every: 50
+  
+  # Sample generation
+  sample_every: 500
+  num_samples: 4
+
+hardware:
+  device: cuda
+  seed: 42
+

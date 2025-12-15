@@ -1,0 +1,87 @@
+# Text-to-Audio Model Configuration
+# Multimodal Generative-AI Models for Audio
+# ADASP/Audio Research Group, Télécom Paris
+
+model:
+  name: text_to_audio
+  sample_rate: 22050
+  audio_length: 10.0  # seconds
+  
+  # Latent diffusion settings
+  latent_dim: 64
+  model_channels: 128
+  num_diffusion_steps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  
+  # Text encoder
+  text_encoder:
+    name: t5-base
+    embed_dim: 768
+    max_length: 256
+    freeze: true
+  
+  # Cross-modal attention
+  cross_attention_dim: 512
+  
+  # Inference
+  num_inference_steps: 50
+  guidance_scale: 3.5
+
+training:
+  batch_size: 16
+  epochs: 100
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 1000
+  gradient_clip: 1.0
+  
+  # Mixed precision
+  fp16: true
+  
+  # EMA
+  use_ema: true
+  ema_decay: 0.9999
+  
+  # Checkpointing
+  save_every: 5
+  eval_every: 1
+  
+  # Data augmentation
+  augmentation:
+    noise_level: 0.005
+    time_stretch: [0.9, 1.1]
+    pitch_shift: [-2, 2]
+
+data:
+  train_dir: ./data/train
+  val_dir: ./data/val
+  test_dir: ./data/test
+  
+  # Audio processing
+  n_fft: 2048
+  hop_length: 512
+  n_mels: 128
+  
+  # Dataset
+  num_workers: 4
+  pin_memory: true
+
+logging:
+  log_dir: ./logs
+  log_every: 100
+  
+  # Weights & Biases
+  wandb:
+    enabled: false
+    project: multimodal-audio
+    entity: null
+  
+  # TensorBoard
+  tensorboard: true
+
+hardware:
+  device: cuda
+  seed: 42
+  deterministic: false
+
