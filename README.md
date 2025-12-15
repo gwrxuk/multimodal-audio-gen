@@ -6,7 +6,7 @@ A framework for multimodal generative AI models for audio synthesis and understa
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-repo/multimodal-audio-gen.git
+git clone https://github.com/gwrxuk/multimodal-audio-gen.git
 cd multimodal-audio-gen
 
 # Create virtual environment
